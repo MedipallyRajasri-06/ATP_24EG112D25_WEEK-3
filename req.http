@@ -1,0 +1,78 @@
+###read all users
+GET http://localhost:4000/user-api/users
+cookie:token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmkwNkBnbWFpbC5jb20iLCJpYXQiOjE3NzI4NzgxMzYsImV4cCI6MTc3Mjg3ODMzNn0.dASt2tSZTj_FH1lzRxPNRTkbfK32vASI41LUkLaIpJc; Path=/; HttpOnly; SameSite=Lax
+
+### read the user by id
+GET http://localhost:4000/user-api/users/69aa6804a43d2c8568a9
+
+###  //TO SEPERATE THE REQUEST
+### //THEIR should be no space b/w post/put and content type
+POST http://localhost:4000/user-api/users    
+Content-Type: application/json    
+
+{
+    "username":"maniTridha",
+    "password":"manii06",
+    "email":"mani06@gmail.com",
+    "age":20
+}
+
+### user login
+POST http://localhost:4000/user-api/auth
+Content-Type: application/json
+
+{
+    "email":"mani06@gmail.com",
+    "password":"manii06"
+}
+
+
+###  //TO SEPERATE THE REQUEST
+
+PUT http://localhost:4000/user-api/users/69abc82d76d98698673e755d
+Content-Type: application/json
+
+{
+    "username":"rajasri",
+    "password":"raji2006",
+    "email":"raji05@gmail.com",
+    "age":19
+}
+
+### delete a user by id
+###  //TO SEPERATE THE REQUEST
+DELETE http://localhost:4000/user-api/users/69aa8a63c2b6c5a265845f02
+
+### //product appilication
+
+### read all products
+GET http://localhost:4000/product-api/products
+
+### read products by brand
+GET http://localhost:4000/product-api/products/102
+
+###create new product
+POST http://localhost:4000/product-api/products
+Content-Type: application/json
+
+{
+    "productId":102,
+    "productName":"laptop",
+    "price":50000,
+    "brand":"hp"
+}
+
+
+### update a product
+PUT http://localhost:4000/product-api/products/102
+Content-Type: application/json
+
+{
+    "productId":102,
+    "productName":"computer",
+    "price":45000,
+    "brand":"lenovo"
+}
+
+### delete a product by id
+DELETE http://localhost:4000/product-api/products/102
