@@ -1,9 +1,8 @@
 ###read all users
 GET http://localhost:4000/user-api/users
-cookie:token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmkwNkBnbWFpbC5jb20iLCJpYXQiOjE3NzI4NzgxMzYsImV4cCI6MTc3Mjg3ODMzNn0.dASt2tSZTj_FH1lzRxPNRTkbfK32vASI41LUkLaIpJc; Path=/; HttpOnly; SameSite=Lax
-
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmlAZ21haWwuY29tIiwiaWF0IjoxNzczNDEyMTE3LCJleHAiOjE3NzM0MTU3MTd9.DuvflLcDy5RZTnEuV4Zn804m0iEsDAKTT03CFhbD-K4; Path=/; HttpOnly; SameSite=Lax
 ### read the user by id
-GET http://localhost:4000/user-api/users/69aa6804a43d2c8568a9
+GET http://localhost:4000/user-api/user
 
 ###  //TO SEPERATE THE REQUEST
 ### //THEIR should be no space b/w post/put and content type
@@ -11,9 +10,9 @@ POST http://localhost:4000/user-api/users
 Content-Type: application/json    
 
 {
-    "username":"maniTridha",
-    "password":"manii06",
-    "email":"mani06@gmail.com",
+    "username":"maniTrisha",
+    "password":"manii",
+    "email":"mani@gmail.com",
     "age":20
 }
 
@@ -22,8 +21,8 @@ POST http://localhost:4000/user-api/auth
 Content-Type: application/json
 
 {
-    "email":"mani06@gmail.com",
-    "password":"manii06"
+    "email":"mani@gmail.com",
+    "password":"manii"
 }
 
 
@@ -43,6 +42,13 @@ Content-Type: application/json
 ###  //TO SEPERATE THE REQUEST
 DELETE http://localhost:4000/user-api/users/69aa8a63c2b6c5a265845f02
 
+### add prodcut to user cart
+PUT http://localhost:4000/user-api/cart/product-id/69b249397118f184afb8aced
+
+
+
+
+
 ### //product appilication
 
 ### read all products
@@ -57,8 +63,8 @@ Content-Type: application/json
 
 {
     "productId":102,
-    "productName":"laptop",
-    "price":50000,
+    "productName":"tab",
+    "price":45000,
     "brand":"hp"
 }
 

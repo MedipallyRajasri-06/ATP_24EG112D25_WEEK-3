@@ -1,5 +1,6 @@
 import exp from 'express'
 import { productModel } from '../models/productModel.js'
+import { verifyToken } from '../middleWare/verifyToken.js'
 export const productApp=exp.Router()
 
 /* REST API with below operations
@@ -9,7 +10,7 @@ export const productApp=exp.Router()
         d. Update a product by productId
         e. Delete a product by productId*/
   //create product      
-productApp.post("/products",async(req,res)=>{
+productApp.post("/products",verifyToken,async(req,res)=>{
      const newProduct=req.body
      const newProductDocument = new productModel(newProduct)
      const result = await newProductDocument.save()
@@ -18,7 +19,7 @@ productApp.post("/products",async(req,res)=>{
 })
   
 //read all products
-productApp.get("/products",async(req,res)=>{
+productApp.get("/products",verifyToken,async(req,res)=>{
    //read all users fron DB
 let productList= await productModel.find()
   //send res
@@ -28,7 +29,7 @@ let productList= await productModel.find()
 
 
 //read a product by productId
-productApp.get("/products/:id",async(req,res)=>{
+productApp.get("/products/:id",verifyToken,async(req,res)=>{
         //read product id from req params
         const Id = Number(req.params.id)
         //find product by id
@@ -42,7 +43,7 @@ productApp.get("/products/:id",async(req,res)=>{
  
 
 //update a product by productId
-productApp.put("/products/:id",async(req,res)=>{
+productApp.put("/products/:id",verifyToken,async(req,res)=>{
         const ModifiedProduct=req.body
         //read a product id from req params
         const Id = Number(req.params.id)
@@ -60,7 +61,7 @@ productApp.put("/products/:id",async(req,res)=>{
 
 
 //delete a product by productId
-productApp.delete("/products/:id",async(req,res)=>{
+productApp.delete("/products/:id",verifyToken,async(req,res)=>{
         //read the product id
         const Id=Number(req.params.id)
         //find the product id and delete

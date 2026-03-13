@@ -13,6 +13,11 @@ export function verifyToken(req,res,next){
     //if token is existed
   const decodedToken = verify(token,'abcd')
   console.log(decodedToken)
+
+  //attach decoded user to req
+  req.user=decodedToken
+  
+
   next()
     }
     catch(err){

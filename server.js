@@ -1,5 +1,6 @@
 import exp from 'express'
 import {connect} from 'mongoose'
+import {config} from 'dotenv'
 import { userApp} from "./API's/userAPI.js"
 import { productApp}from "./API's/productAPI.js" 
 import cookieParser from "cookie-parser"
@@ -14,14 +15,14 @@ app.use("/product-api",productApp)
 
 //start server
 //app.listen(4000,()=>console.log("server on port 4000.."))
- 
+ config()
 //connect to DB server
 async function connectDB(){
     try{
-        await connect("mongodb://localhost:27017/sample2")
+        await connect(process.env.DB_URL)
         console.log("DB connection success")
         //start server
-        app.listen(4000,()=>console.log("server on port 4000.."))
+        app.listen(process.env.PORT,()=>console.log("server on port 4000.."))
     }
     catch(err){
    console.log("err in DB connection :",err)

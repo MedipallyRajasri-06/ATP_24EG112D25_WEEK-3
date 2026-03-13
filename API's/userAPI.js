@@ -27,7 +27,7 @@ export const userApp=exp.Router()
        }
       //if password is matched
          //create token (jsonWebtoken  -jwt --jaat)
-         const signedToken = sign({email:user.email},"abcd",{expiresIn:200})
+         const signedToken = sign({email:user.email},process.env.SECRET_KEY,{expiresIn:"1h"})
         
          //store the token as httponly cookie
          res.cookie("token",signedToken,{httpOnly:true,sameSite:"lax",secure:false})
@@ -67,11 +67,11 @@ export const userApp=exp.Router()
 
 
   //read a user by objectid
-   userApp.get("/users/:id",verifyToken,async(req,res)=>{
-  //read object id from req params
-  const uId=req.params.id
+   userApp.get("/user",verifyToken,async(req,res)=>{
+  //read user email from req 
+  const emailOfUser = req.user?.email
   //find user by id
-  const userObj=await userModel.findById(uId)
+  const userObj=await userModel.findOne({email:emailOfUser}).populate("cart.product")
   //if user not found
   if(!userObj)
    return res.status(404).json({message:"user not found"})  
@@ -81,11 +81,11 @@ export const userApp=exp.Router()
 
 
    //update a user by id
-    userApp.put("/users/:id",async(req,res)=>{
+    userApp.put("/users/:id",verifyToken,async(req,res)=>{
      const modifiedUser=req.body;
      const uId=req.params.id
      //find user by id and update
-     const updateduser = await userModel.findByIdAndUpdate(uId,{$set:{ ...modifiedUser}},{new: true,runValidators:true})
+     const updateduser = await userModel.findByIdAndUpdate({uId},{$set:{ ...modifiedUser}},{new: true,runValidators:true})
 
      //send res
       res.status(200).json({message:"user modified",payload:updateduser})
@@ -93,7 +93,7 @@ export const userApp=exp.Router()
 
 
    //delete a user by id
-    userApp.delete("/users/:id",async(req,res)=>{
+    userApp.delete("/users/:id",verifyToken,async(req,res)=>{
      const uId=req.params.id
      //find usre by id and update
      const deleteduser = await userModel.findByIdAndDelete(uId)
@@ -105,5 +105,17 @@ export const userApp=exp.Router()
    })
 
    
-
-
+  // add product to the cart
+  userApp.put("/cart/product-id/:pid",verifyToken,async(req,res)=>{
+        //get product id from url params
+        let productId = req.params.pid
+        //get current user details
+        const emailOfUser = req.user?.email
+        //add product to cart
+        let result = await userModel.findOneAndUpdate({email:emailOfUser},{$push: { cart: { product:productId}}})
+        //if user invalid
+        if(!result){
+          return res.status(404).json({ message:"user not found" })
+        }
+        res.status(200).json({message: "product added to cart"})
+  })

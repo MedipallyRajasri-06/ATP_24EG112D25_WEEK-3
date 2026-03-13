@@ -1,5 +1,16 @@
- import {Schema,model} from 'mongoose'
+ import {Schema,model,Types} from 'mongoose'
 
+ //create cart schema {product,count}
+ const cartSchema=new Schema({
+  product :{
+    type :Types.ObjectId,
+    ref:"product" // name of the product model
+  },
+  count:{
+    type:Number,
+    default:1
+  }
+ })
 
 //create user schema
 const userSchema = new Schema({
@@ -21,7 +32,9 @@ const userSchema = new Schema({
       },
       age:{
         type:Number //if we required is not written then it is optional field
-      }
+      },
+      cart:[cartSchema] //accept elements with cartSchema properties only
+
 },{
   versionKey:false,
   timestamps:true,
