@@ -1,40 +1,49 @@
-1.generate package.json
-2.create express server
-3.install mongoose and connect to MongoDB server
-      * REST API-mongoDB native driver->DB server
-      * REST API-mongoose ODM(object document mapping) driver->DB server
-4.build user REST API 
-             -create user
-             -read all users
-             -read a user by ID
-             -update a user by id
-             -delete a user by ID
-5.create schema and model of the resource(user)           
-6.create USER API and define routes
+# Week 3 Assignments
+## Project Structure
 
+| Directory/File | Description |
+| :--- | :--- |
+| `API'S/` | Contains Express routers for user and product APIs. |
+| `middleWare/` | Custom middleware for JWT authentication. |
+| `models/` | Mongoose schemas and models for MongoDB. |
+| `server.js` | Main entry point, server configuration, and DB connection. |
+| `.env` | Environment variables for sensitive data. |
+| `req.http` | HTTP request samples for testing APIs. |
 
-->handling 
+## Detailed Breakdown
 
+### 1. Authentication & Security
+- **JWT (JSON Web Token)**: Implemented for secure user sessions.
+- **bcryptjs**: Used for password hashing and verification.
+- **Cookie-Parser**: Used to manage secure, HTTP-only cookies for tokens.
 
+### 2. Mongoose Models (`models/`)
+- **User Model**: Defines user schema with fields like name, email, password, and a cart array.
+- **Product Model**: Defines product schema with name, brand, price, and category.
 
+### 3. REST APIs (`API'S/`)
+- **User API**:
+  - `POST /user-api/users`: Register a new user.
+  - `POST /user-api/auth`: User login and token generation.
+  - `GET /user-api/users`: Get all users (Protected).
+  - `GET /user-api/user`: Get current user details (Protected).
+  - `PUT /user-api/cart/product-id/:pid`: Add product to user cart (Protected).
+- **Product API**:
+  - `POST /product-api/products`: Create a new product.
+  - `GET /product-api/products`: Get all products.
+  - `GET /product-api/products/:brand`: Filter products by brand.
 
+### 4. Middleware (`middleWare/`)
+- **verifyToken.js**: Validates the JWT from cookies before allowing access to protected routes.
 
+## How to Run
 
-
-### user authenication(login)
-   - submit credentials and get token
-
-
-
-   -public routes(by anyone)
-   -protected routes(by authenticated users only)
-
-
-
-
-
-   // make the following routes protected
-          - Read Users & products
-          - read user & product by id
-          - updated user & product
-          - deleted user & product 
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure `.env` with `DB_URL` and `SECRET_KEY`.
+3. Start the server:
+   ```bash
+   node server.js
+   ```
